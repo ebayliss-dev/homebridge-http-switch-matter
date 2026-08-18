@@ -1,0 +1,22 @@
+{
+  "name": "homebridge-http-power-switches-matter",
+  "version": "1.0.0",
+  "description": "Matter-only configurable HTTP switches with live electrical power measurement for Homebridge 2.x",
+  "main": "index.js",
+  "keywords": [
+    "homebridge-plugin",
+    "supports-matter"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "peerDependencies": {
+    "homebridge": ">=2.2.1"
+  },
+  "files": [
+    "index.js",
+    "config.schema.json",
+    "README.md"
+  ],
+  "license": "MIT"
+}

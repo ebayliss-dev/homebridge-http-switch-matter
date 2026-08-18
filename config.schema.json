@@ -1,0 +1,116 @@
+{
+  "pluginAlias": "HttpPowerSwitchesMatter",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "HTTP Power Switches Matter"
+      },
+      "pollingInterval": {
+        "title": "Default Polling Interval",
+        "type": "number",
+        "default": 2,
+        "minimum": 1,
+        "description": "Seconds between status/power polls."
+      },
+      "timeoutMs": {
+        "title": "Default HTTP Timeout",
+        "type": "number",
+        "default": 5000,
+        "minimum": 1000
+      },
+      "devices": {
+        "title": "HTTP Switches",
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "deviceID": {
+              "title": "Device ID",
+              "type": "string",
+              "required": true,
+              "placeholder": "dishwasher"
+            },
+            "deviceName": {
+              "title": "Device Name",
+              "type": "string",
+              "required": true,
+              "placeholder": "Dishwasher"
+            },
+            "deviceManufacturer": {
+              "title": "Manufacturer",
+              "type": "string",
+              "default": "EcoFlow"
+            },
+            "deviceModel": {
+              "title": "Model",
+              "type": "string",
+              "default": "Plus Plug UK"
+            },
+            "urlON": {
+              "title": "ON URL",
+              "type": "string",
+              "required": true
+            },
+            "urlOFF": {
+              "title": "OFF URL",
+              "type": "string",
+              "required": true
+            },
+            "urlStatus": {
+              "title": "Status URL",
+              "type": "string",
+              "required": true
+            },
+            "stateName": {
+              "title": "ON/OFF JSON Field",
+              "type": "string",
+              "default": "output",
+              "description": "Dot notation supported, for example switch.output."
+            },
+            "onStatusValue": {
+              "title": "ON Value",
+              "type": ["string", "boolean", "number"],
+              "default": true
+            },
+            "offStatusValue": {
+              "title": "OFF Value",
+              "type": ["string", "boolean", "number"],
+              "default": false
+            },
+            "powerStateName": {
+              "title": "Power JSON Field",
+              "type": "string",
+              "default": "apower",
+              "description": "Field containing live power in watts. Dot notation supported."
+            },
+            "pollingInterval": {
+              "title": "Polling Interval Override",
+              "type": "number",
+              "minimum": 1
+            },
+            "timeoutMs": {
+              "title": "HTTP Timeout Override",
+              "type": "number",
+              "minimum": 1000
+            },
+            "ignoreHttpsCertErrors": {
+              "title": "Ignore HTTPS Certificate Errors",
+              "type": "boolean",
+              "default": false
+            },
+            "enableLogging": {
+              "title": "Enable Device Logging",
+              "type": "boolean",
+              "default": true
+            }
+          }
+        }
+      }
+    }
+  }
+}
